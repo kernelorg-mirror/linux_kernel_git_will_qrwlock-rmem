@@ -3,7 +3,7 @@ CFLAGS=-Wall -O2 -fno-strict-aliasing
 TARGET=qrwlock
 OBJS= main.o qrwlock.o
 
-$(TARGET) : $(OBJS)
+$(TARGET) : $(OBJS) kernel.h
 all: $(TARGET)
 
 clean:
