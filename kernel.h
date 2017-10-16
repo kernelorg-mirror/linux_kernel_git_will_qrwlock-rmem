@@ -5,20 +5,10 @@
 #ifndef __KERNEL_H
 #define __KERNEL_H
 
-extern void abort(void);
+#include "compiler.h"
+#include "rmem.h"
 
-/* Compiler bits */
-#define __branch_check__(x, expect, is_constant) ({			\
-			int ______r;					\
-			______r = __builtin_expect(!!(x), expect);	\
-			______r;					\
-		})
-
-#define likely(x)	(__branch_check__(x, 1, __builtin_constant_p(x)))
-#define unlikely(x)	(__branch_check__(x, 0, __builtin_constant_p(x)))
-#define __force
-#define __aligned(x)	__attribute__((aligned(x)))
-#define __always_inline	inline __attribute__((always_inline))
+#define _abort	__rmem_stop
 
 /* Type definitions */
 typedef unsigned char		u8;
@@ -70,7 +60,7 @@ typedef struct qrwlock {
 	case 4: *(u32 *)res = *(volatile u32 *)p; break;		\
 	case 8: *(u64 *)res = *(volatile u64 *)p; break;		\
 	default:							\
-		abort(); /* hack for userspace */			\
+		_abort(); /* hack for userspace */			\
 	}								\
 })
 
@@ -140,7 +130,7 @@ static inline unsigned long __cmpxchg##sfx(volatile void *ptr,		\
 	case 8:								\
 		return __cmpxchg_case##sfx##_8(ptr, old, new);		\
 	default:							\
-		abort(); /* hack for userspace */			\
+		_abort(); /* hack for userspace */			\
 	}								\
 }
 
@@ -259,7 +249,7 @@ static inline void __cmpwait##sfx(volatile void *ptr,			\
 	case 8:								\
 		return __cmpwait_case##sfx##_8(ptr, val);		\
 	default:							\
-		abort(); /* hack for userspace */			\
+		_abort(); /* hack for userspace */			\
 	}								\
 }
 

@@ -1,9 +1,11 @@
 CC=aarch64-linux-gnu-gcc
-CFLAGS=-Wall -O2 -fno-strict-aliasing
+CFLAGS=-Wall -O2 -fno-strict-aliasing -g -ffreestanding
+LDFLAGS=-static -nostdlib
 TARGET=qrwlock
+HDRS= kernel.h compiler.h rmem.h
 OBJS= main.o qrwlock.o
 
-$(TARGET) : $(OBJS) kernel.h
+$(TARGET) : $(OBJS) $(HDRS)
 all: $(TARGET)
 
 clean:
