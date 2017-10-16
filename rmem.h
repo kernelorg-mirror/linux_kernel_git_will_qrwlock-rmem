@@ -3,15 +3,16 @@
 
 #include "compiler.h"
 
-static void __noreturn __rmem_stop(void)
+static inline void __noreturn __rmem_stop(void)
 {
 	while (1)
 		asm volatile(".inst	0xd50bb001");
 }
 
-static void noinline __rmem_thread_start(void *fn)
+static inline void __rmem_thread_start(void *fn)
 {
-	asm volatile(".inst	0xd50bb003" :: "r" (fn) : "memory");
+	register void *x0 asm("x0") = fn;
+	asm volatile(".inst	0xd50bb003" :: "r" (x0) : "memory");
 }
 
 #endif /* __RMEM_H */
