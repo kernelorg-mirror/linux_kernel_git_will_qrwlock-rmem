@@ -5,7 +5,7 @@
 #ifndef __KERNEL_H
 #define __KERNEL_H
 
-#include <stdlib.h> /* abort() */
+extern void abort(void);
 
 /* Compiler bits */
 #define __branch_check__(x, expect, is_constant) ({			\
@@ -18,6 +18,7 @@
 #define unlikely(x)	(__branch_check__(x, 0, __builtin_constant_p(x)))
 #define __force
 #define __aligned(x)	__attribute__((aligned(x)))
+#define __always_inline	inline __attribute__((always_inline))
 
 /* Type definitions */
 typedef unsigned char		u8;

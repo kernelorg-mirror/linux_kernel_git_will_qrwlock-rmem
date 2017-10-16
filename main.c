@@ -2,6 +2,11 @@
 
 struct qrwlock lock;
 
+void abort(void)
+{
+	while (1);
+}
+
 int main(void)
 {
 	arch_read_lock(&lock);
