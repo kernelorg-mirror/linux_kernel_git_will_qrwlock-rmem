@@ -8,7 +8,10 @@
 #include "compiler.h"
 #include "rmem.h"
 
-#define _abort	__rmem_stop
+/* Different ways to exit the model */
+#define assert(cond)	({ if (!(cond)) __rmem_stop(_THIS_IP_); })
+#define abort()		__rmem_stop(-1)
+#define exit()		__rmem_stop(0)
 
 /* Type definitions */
 typedef unsigned char		u8;
@@ -60,7 +63,7 @@ typedef struct qrwlock {
 	case 4: *(u32 *)res = *(volatile u32 *)p; break;		\
 	case 8: *(u64 *)res = *(volatile u64 *)p; break;		\
 	default:							\
-		_abort(); /* hack for userspace */			\
+		abort(); /* hack for userspace */			\
 	}								\
 })
 
@@ -130,7 +133,7 @@ static inline unsigned long __cmpxchg##sfx(volatile void *ptr,		\
 	case 8:								\
 		return __cmpxchg_case##sfx##_8(ptr, old, new);		\
 	default:							\
-		_abort(); /* hack for userspace */			\
+		abort(); /* hack for userspace */			\
 	}								\
 }
 
@@ -249,7 +252,7 @@ static inline void __cmpwait##sfx(volatile void *ptr,			\
 	case 8:								\
 		return __cmpwait_case##sfx##_8(ptr, val);		\
 	default:							\
-		_abort(); /* hack for userspace */			\
+		abort(); /* hack for userspace */			\
 	}								\
 }
 

@@ -1,6 +1,7 @@
 #ifndef __COMPILER_H
 #define __COMPILER_H
 
+#define barrier()	asm volatile("" ::: "memory")
 #define __branch_check__(x, expect, is_constant) ({			\
 			int ______r;					\
 			______r = __builtin_expect(!!(x), expect);	\
@@ -14,5 +15,6 @@
 #define __always_inline	inline __attribute__((always_inline))
 #define noinline	__attribute__((noinline))
 #define __noreturn	__attribute__((noreturn))
+#define _THIS_IP_	({ __label__ __here; __here: (unsigned long)&&__here; })
 
 #endif /* __COMPILER_H */

@@ -3,8 +3,12 @@
 
 #include "compiler.h"
 
-static inline void __noreturn __rmem_stop(void)
+extern unsigned long __rmem_stop_addr;
+
+static inline void __noreturn __rmem_stop(unsigned long pc)
 {
+	__rmem_stop_addr = pc;
+
 	while (1)
 		asm volatile(".inst	0xd50bb001");
 }
