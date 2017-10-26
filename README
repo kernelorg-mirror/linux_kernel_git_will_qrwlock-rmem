@@ -1,0 +1,5 @@
+This is a port of the qrwlock implementation from the Linux kernel sources
+to AArch64 (arm64) userspace. It is designed to run as a standalone ELF
+binary as input to the rmem tool:
+
+http://www.cl.cam.ac.uk/~jf451/rmem/
