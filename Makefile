@@ -9,6 +9,9 @@ $(TARGET) : $(OBJS) $(HDRS)
 all: $(TARGET)
 
 clean:
-	rm -f $(TARGET) $(OBJS)
+	rm -f $(TARGET) $(OBJS) tags
 
-.PHONY: clean
+tags:
+	ctags -R .
+
+.PHONY: clean all tags
