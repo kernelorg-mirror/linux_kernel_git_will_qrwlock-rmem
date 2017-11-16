@@ -10,14 +10,11 @@ static int count = 0;
  */
 static void writer(void)
 {
-#if 0
 	arch_write_lock(&lock);
 	count = 1;
 	barrier();
 	count = 2;
 	arch_write_unlock(&lock);
-#endif
-	exit();
 }
 
 static void reader(void)
@@ -25,12 +22,10 @@ static void reader(void)
 	arch_read_lock(&lock);
 	assert(count != 1);
 	arch_read_unlock(&lock);
-	exit();
 }
 
 void _start(void)
 {
 	__rmem_thread_start(writer);
-	//__rmem_thread_start(reader);
 	reader();
 }
