@@ -1,33 +1,30 @@
-#include "qrwlock.h"
+#include "qspinlock.h"
+#include "rmem.h"
+
+typedef arch_spinlock_t		spinlock_t;
+#define SPIN_LOCK_UNLOCKED	__ARCH_SPIN_LOCK_UNLOCKED
+#define spin_lock		arch_spin_lock
+#define spin_unlock		arch_spin_unlock
 
 unsigned long __rmem_stop_addr = 0x0;
-struct qrwlock lock = __ARCH_RW_LOCK_UNLOCKED;
+spinlock_t lock = SPIN_LOCK_UNLOCKED;
 static int count = 0;
 
 /*
- * Test driver for qrwlock.
- * Want to ensure that writers are serialised wrt everybody else.
+ * Test driver for qspinlock.
  */
-static void writer(void)
+static void locker(unsigned long tid)
 {
-	arch_write_lock(&lock);
-	count++;
-	barrier();
-	count++;
-	arch_write_unlock(&lock);
-}
+	__set_smp_processor_id(tid);
 
-static void reader(void)
-{
-	arch_read_lock(&lock);
-	assert((count & 1) == 0);
-	arch_read_unlock(&lock);
+	spin_lock(&lock);
+	count++;
+	spin_unlock(&lock);
 }
 
 void _start(void)
 {
-	__rmem_thread_start(writer);
-	__rmem_thread_start(writer);
-	__rmem_thread_start(reader);
-	reader();
+	__rmem_thread_start(locker);
+//	__rmem_thread_start(locker);
+	locker(0);
 }
